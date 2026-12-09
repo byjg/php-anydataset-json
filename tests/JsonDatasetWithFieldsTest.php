@@ -80,6 +80,27 @@ class JsonDatasetWithFieldsTest extends TestCase
         ], $iterator->toArray());
     }
 
+    public function testPathWithNumericIndex()
+    {
+        $jsonDataset = new JsonDataset('{"data": [{"items": [{"id": "item1", "values": [{"name": "value1"}, {"name": "value2"}]}, {"id": "item2", "values": [{"name": "value3"}]}]}]}');
+
+        $iterator = $jsonDataset->getIterator("/data")->withFields([
+            "ids" => "items/*/id",
+            "first" => "items/0/values/*/name",
+            "firstId" => "items/0/id",
+            "all" => "items/*/values/*/name",
+        ]);
+
+        $this->assertEquals([
+            [
+                "ids" => ["item1", "item2"],
+                "first" => ["value1", "value2"],
+                "firstId" => "item1",
+                "all" => [["value1", "value2"], ["value3"]],
+            ]
+        ], $iterator->toArray());
+    }
+
     public function testNonExistentFieldDefinition()
     {
         $jsonDataset = new JsonDataset(JsonDatasetWithFieldsTest::JSON_OK);

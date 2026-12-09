@@ -1,8 +1,5 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
-
 ## Breaking Changes
 
 ### Enum cases renamed to PascalCase
@@ -64,6 +61,11 @@ the field were required, with a misleading type error. A `null` value of a field
 `withDefaultValue(0)` and `withDefaultValue(false)` were stored as `"0"` and `""`, which then failed
 `ofTypeInt()` and `ofTypeBool()` on a missing field. The default now keeps its type.
 
+### A `0` in the path stopped the path
+
+The path was read until the first falsy element, so `items/0/values/*/name` stopped at the `0`
+and returned the whole `items` array. A numeric index now selects that element of the array.
+
 ## Requirements
 
 - PHP 8.3, 8.4, 8.5 and 8.6 are now supported: `"php": ">=8.3 <8.7"`.
@@ -72,9 +74,6 @@ the field were required, with a misleading type error. A `null` value of a field
 ### ByJG dependencies
 
 - `byjg/anydataset` is now `^7.0`.
-
-While 7.0 is unreleased these resolve to `7.0.x-dev` from each component's
-`7.0` branch, via `minimum-stability: dev` with `prefer-stable: true`.
 
 ## Toolchain
 
