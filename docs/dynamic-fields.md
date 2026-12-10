@@ -63,8 +63,8 @@ $iterator = $dataset->getIterator("/menu/items")
 
 foreach ($iterator as $row) {
     echo $row->get('name');       // Print "Open", "OpenNew"
-    echo $row->get('version');    // Print ["1", "Beta"], ["2"]
-    echo $row->get('dynamic');    // Print "Open:1, Beta", "OpenNew:2"
+    echo $row->get('version');    // Print ["1", "beta"], ["2"]
+    echo $row->get('dynamic');    // Print "Open:1, beta", "OpenNew:2"
 }
 ```
 

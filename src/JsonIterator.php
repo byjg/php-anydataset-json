@@ -102,7 +102,7 @@ class JsonIterator extends GenericIterator
     private static function parseField(array $record, array $pathList, mixed $defaultValue = null): mixed
     {
         $value = $record;
-        while($pathElement = array_shift($pathList)) {
+        while (($pathElement = array_shift($pathList)) !== null) {
             if ($pathElement == "*") {
                 $result = [];
                 foreach ($value as $item) {
